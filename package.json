@@ -22,7 +22,7 @@
     "@tailwindcss/postcss": "^4.3.3",
     "postcss": "^8.5.24",
     "primeicons": "^8.0.0",
-    "primeng": "^21.1.9",
+    "primeng": "^21.1.10",
     "quill": "^2.0.3",
     "rxjs": "~7.8.0",
     "tailwindcss-primeui": "^0.6.1",

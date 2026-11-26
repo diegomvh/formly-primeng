@@ -217,6 +217,24 @@ export class App {
           },
         },
         {
+          key: 'datepickerRange',
+          type: 'datepicker',
+          className: 'col-span-2',
+          props: {
+            label: 'DatePicker (range)',
+            fluid: true,
+            placeholder: 'Select a range',
+            selectionMode: 'range',
+            rangeSeparator: '→',
+            showClear: true,
+            showWeek: true,
+            firstDayOfWeek: 1,
+            variant: 'filled',
+            onSelect: (field: any, date: Date) => console.log('datepicker onSelect', date),
+            onMonthChange: (field: any, event: any) => console.log('datepicker onMonthChange', event),
+          },
+        },
+        {
           //https://v21.primeng.org/editor
           key: 'editor',
           type: 'editor',
