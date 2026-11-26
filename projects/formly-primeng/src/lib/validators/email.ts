@@ -5,7 +5,6 @@ export function EmailValidator(
   control: AbstractControl,
   field: FormlyFieldConfig
 ): ValidationErrors | null {
-    console.log(Validators.email(control));
   return Validators.email(control);
 }
 

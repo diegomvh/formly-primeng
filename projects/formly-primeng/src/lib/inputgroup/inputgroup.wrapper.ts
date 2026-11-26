@@ -6,16 +6,24 @@ import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { FormlyPrimengFieldProps } from '../field';
 import { ButtonModule } from 'primeng/button';
+import { TooltipModule } from 'primeng/tooltip';
+
+export interface FormlyPrimengInputgroupAddon {
+  icon: string;
+  // The accessible name of an addon button, which only shows its icon.
+  ariaLabel?: string;
+  click?: (field: FormlyFieldConfig, event: Event) => void;
+}
 
 export interface FormlyPrimengInputgroupProps extends 
   FormlyPrimengFieldProps {
-    leftAddons: { icon: string, click?: (field: FormlyFieldConfig, event: Event) => void}[];
-    rightAddons: { icon: string, click?: (field: FormlyFieldConfig, event: Event) => void}[];
+    leftAddons: FormlyPrimengInputgroupAddon[];
+    rightAddons: FormlyPrimengInputgroupAddon[];
 }
 //https://github.com/primefaces/primeng/issues/9741
 @Component({
   selector: 'formly-primeng-inputgroup',
-  imports: [CommonModule, ReactiveFormsModule, FormlyModule, InputGroupModule, InputGroupAddonModule, ButtonModule],
+  imports: [CommonModule, ReactiveFormsModule, FormlyModule, InputGroupModule, InputGroupAddonModule, ButtonModule, TooltipModule],
   template: `
     <p-inputgroup>
       @for (addon of props.leftAddons; track addon) {
@@ -24,7 +32,7 @@ export interface FormlyPrimengInputgroupProps extends
             <i class="{{addon.icon}}"></i>
           }
           @if (addon.click) {
-            <p-button (click)="buttonClick(addon, $event)" icon="{{addon.icon}}"/>
+            <p-button (click)="buttonClick(addon, $event)" icon="{{addon.icon}}" [ariaLabel]="addon.ariaLabel" [pTooltip]="addon.ariaLabel"/>
           }
         </p-inputgroup-addon>
       }
@@ -35,7 +43,7 @@ export interface FormlyPrimengInputgroupProps extends
             <i class="{{addon.icon}}"></i>
           }
           @if (addon.click) {
-            <p-button (click)="buttonClick(addon, $event)" icon="{{addon.icon}}"/>
+            <p-button (click)="buttonClick(addon, $event)" icon="{{addon.icon}}" [ariaLabel]="addon.ariaLabel" [pTooltip]="addon.ariaLabel"/>
           }
         </p-inputgroup-addon>
       }

@@ -1,16 +1,22 @@
 import { Component, ChangeDetectionStrategy, Type } from '@angular/core';
 import { FormlyPrimengFieldProps } from '../field';
-import { FieldType, FieldTypeConfig, FormlyModule } from '@ngx-formly/core';
+import { FieldType, FieldTypeConfig, FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
-import { RatingModule } from 'primeng/rating';
+import { RatingModule, RatingRateEvent } from 'primeng/rating';
 import { FormlyPrimengFieldEventProps } from '../field/field.props';
 
 export interface FormlyPrimengRatingProps extends 
   FormlyPrimengFieldProps, 
   FormlyPrimengFieldEventProps<FormlyPrimengRatingProps> { 
   stars?: number;
-  onRate?: (field: FormlyPrimengRatingConfig, event?: any) => void;
+  // Icons
+  iconOnClass?: string;
+  iconOffClass?: string;
+  iconOnStyle?: { [klass: string]: any };
+  iconOffStyle?: { [klass: string]: any };
+  // Events
+  onRate?: (field: FormlyFieldConfig<FormlyPrimengRatingProps>, event: RatingRateEvent) => void;
 }
 
 export interface FormlyPrimengRatingConfig extends FieldTypeConfig<FormlyPrimengRatingProps> {
@@ -32,6 +38,11 @@ export interface FormlyPrimengRatingConfig extends FieldTypeConfig<FormlyPrimeng
       [name]="props.name"
 
       [stars]="props.stars ?? 5"
+      [readonly]="props.readonly ?? false"
+      [iconOnClass]="props.iconOnClass"
+      [iconOffClass]="props.iconOffClass"
+      [iconOnStyle]="props.iconOnStyle"
+      [iconOffStyle]="props.iconOffStyle"
 
       [formControl]="formControl"
       [formlyAttributes]="field"

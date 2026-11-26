@@ -22,6 +22,11 @@ export interface FormlyPrimengAutocompleteProps extends
   showClear?: boolean;
   showEmptyMessage?: boolean;
   emptyMessage?: string;
+  optionLabel?: string;
+  optionValue?: string;
+  optionDisabled?: string;
+  optionGroupLabel?: string;
+  optionGroupChildren?: string;
   completeMethod?: (field: FieldTypeConfig<FormlyPrimengAutocompleteProps>, event: AutoCompleteCompleteEvent) => void;
   onClear?: (field: FormlyFieldConfig<FormlyPrimengAutocompleteProps>, event?: Event) => void;
   onSelect?: (field: FormlyFieldConfig<FormlyPrimengAutocompleteProps>, event: AutoCompleteSelectEvent) => void;
@@ -55,6 +60,11 @@ export interface FormlyPrimengAutocompleteConfig extends FieldTypeConfig<FormlyP
       [showEmptyMessage]="props.showEmptyMessage"
       [emptyMessage]="props.emptyMessage"
       [suggestions]="(props.options | formlyAsync: field | async) ?? []"
+      [optionLabel]="props.optionLabel"
+      [optionValue]="props.optionValue"
+      [optionGroupChildren]="props.optionGroupChildren"
+      [optionDisabled]="props.optionDisabled"
+      [optionGroupLabel]="props.optionGroupLabel"
       [multiple]="props.multiple"
       [showClear]="props.showClear"
       [dropdown]="props.dropdown"

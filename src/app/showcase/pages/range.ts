@@ -1,3 +1,5 @@
+import { FormlyFieldConfig } from '@ngx-formly/core';
+import { RatingRateEvent } from 'primeng/rating';
 import { ShowcasePage, logEvent } from '../example';
 import { row } from '../layout';
 
@@ -35,14 +37,75 @@ export const RATING_PAGE: ShowcasePage = {
   title: 'Rating',
   group: 'Range & Value',
   docUrl: 'https://v21.primeng.org/rating',
+  description: 'Star rating. The model stores the number of selected icons.',
   examples: [
     {
       title: 'Basic',
-      fields: () => [{ key: 'rating', type: 'rating', props: { label: 'Rating', onRate: logEvent('onRate') } }],
+      description: 'onRate (with event.value), focus and blur are logged to the console.',
+      fields: () => [
+        {
+          key: 'rating',
+          type: 'rating',
+          props: {
+            label: 'Rating',
+            onRate: (field: FormlyFieldConfig, event: RatingRateEvent) => console.log(`[${String(field.key)}] onRate`, event.value),
+            focus: logEvent('focus'),
+            blur: logEvent('blur'),
+          },
+        },
+      ],
     },
     {
-      title: 'Ten stars and required',
-      fields: () => [{ key: 'rating', type: 'rating', props: { label: 'Score', stars: 10, required: true } }],
+      title: 'Number of stars',
+      model: () => ({ three: 2, ten: 7 }),
+      fields: () =>
+        row([
+          { key: 'three', type: 'rating', props: { label: '3 stars', stars: 3 } },
+          { key: 'ten', type: 'rating', props: { label: '10 stars', stars: 10 } },
+        ]),
+    },
+    {
+      title: 'Custom icons',
+      description: 'iconOnClass / iconOffClass accept any icon class.',
+      model: () => ({ love: 3, like: 4 }),
+      fields: () =>
+        row([
+          { key: 'love', type: 'rating', props: { label: 'Love', iconOnClass: 'pi pi-heart-fill', iconOffClass: 'pi pi-heart' } },
+          { key: 'like', type: 'rating', props: { label: 'Like', iconOnClass: 'pi pi-thumbs-up-fill', iconOffClass: 'pi pi-thumbs-up' } },
+        ]),
+    },
+    {
+      title: 'Icon styles',
+      description: 'iconOnStyle / iconOffStyle apply inline styles. fontSize only affects font icons (iconOnClass), not the default SVG stars.',
+      model: () => ({ gold: 4, hearts: 2 }),
+      fields: () =>
+        row([
+          {
+            key: 'gold',
+            type: 'rating',
+            props: {
+              label: 'Gold',
+              iconOnStyle: { color: 'var(--p-amber-500)' },
+              iconOffStyle: { color: 'var(--p-surface-300)' },
+            },
+          },
+          {
+            key: 'hearts',
+            type: 'rating',
+            props: {
+              label: 'Big red hearts',
+              iconOnClass: 'pi pi-heart-fill',
+              iconOffClass: 'pi pi-heart',
+              iconOnStyle: { color: 'var(--p-red-500)', fontSize: '1.5rem' },
+              iconOffStyle: { color: 'var(--p-red-200)', fontSize: '1.5rem' },
+            },
+          },
+        ]),
+    },
+    {
+      title: 'Validation',
+      description: 'Required: the error shows after the field is touched.',
+      fields: () => [{ key: 'score', type: 'rating', props: { label: 'Score', required: true } }],
     },
     {
       title: 'Readonly and disabled',

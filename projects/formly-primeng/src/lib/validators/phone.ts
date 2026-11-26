@@ -5,7 +5,6 @@ export function PhoneValidator(
   control: AbstractControl<any, any>,
   field: FormlyFieldConfig
 ): ValidationErrors | null {
-    console.log(Validators.pattern('[- +()0-9]+')(control));
   return Validators.pattern('[- +()0-9]+')(control) !== null ? { phone: true } : null;
 }
 

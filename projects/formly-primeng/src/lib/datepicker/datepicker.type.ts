@@ -147,7 +147,6 @@ export class FormlyPrimengDatePicker extends FieldType<FormlyPrimengDatepickerCo
   override defaultOptions?: Partial<FormlyPrimengDatepickerConfig> = {
     props: {
       defaultDate: null,
-      dateFormat: 'mm/dd/yy',
       hourFormat: '12',
       showTime: false,
       numberOfMonths: 1,
