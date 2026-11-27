@@ -1,27 +1,69 @@
-import { Component, ChangeDetectionStrategy, Type, InputSignal } from '@angular/core';
-import { FieldType, FieldTypeConfig, FormlyModule } from '@ngx-formly/core';
+import { Component, ChangeDetectionStrategy, Type } from '@angular/core';
+import { FieldType, FieldTypeConfig, FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { FormlyPrimengFieldProps } from '../field';
-import { SelectFilterEvent, SelectLazyLoadEvent, SelectModule } from 'primeng/select';
+import { SelectChangeEvent, SelectFilterEvent, SelectLazyLoadEvent, SelectModule } from 'primeng/select';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
-import { FormlyPrimengFieldEventProps, FormlyPrimengFieldOverlayProps } from '../field/field.props';
-import { isObservable } from 'rxjs';
+import {
+  FormlyPrimengFieldAriaProps,
+  FormlyPrimengFieldEventProps,
+  FormlyPrimengFieldOverlayProps,
+} from '../field/field.props';
 import { FormlyAsyncPipe } from '../pipes/formly-async.pipe';
 
-interface FormlyPrimengSelectProps extends 
-  FormlyPrimengFieldProps, 
-  FormlyPrimengFieldOverlayProps, 
+type SelectEvent<E> = (field: FormlyFieldConfig<FormlyPrimengSelectProps>, event: E) => void;
+
+export interface FormlyPrimengSelectProps extends
+  FormlyPrimengFieldProps,
+  FormlyPrimengFieldAriaProps,
+  FormlyPrimengFieldOverlayProps,
   FormlyPrimengFieldEventProps<FormlyPrimengSelectProps> {
-  filter?: boolean;
-  filterBy?: string;
+  // Options
   optionLabel?: string;
   optionValue?: string;
   optionDisabled?: string;
+  /** Options are groups of items. */
+  group?: boolean;
   optionGroupLabel?: string;
+  /** Defaults to 'items'. */
   optionGroupChildren?: string;
-  onFilter?: (field: FormlyPrimengSelectConfig, event: SelectFilterEvent) => void;
-  onClear?: (field: FormlyPrimengSelectConfig, event: Event) => void;
-  onLazyLoad?: (field: FormlyPrimengSelectConfig, event: SelectLazyLoadEvent) => void;
+  /** Property used to compare object values instead of by reference. */
+  dataKey?: string;
+  // Behavior
+  /** Allows typing a custom value; the model stores the typed text. */
+  editable?: boolean;
+  /** Shows a check icon next to the selected option. */
+  checkmark?: boolean;
+  /** Defaults to true when the field isn't required. */
+  showClear?: boolean;
+  // Filter
+  filter?: boolean;
+  /** Field(s) of the option to search, comma separated. Defaults to optionLabel. */
+  filterBy?: string;
+  filterPlaceholder?: string;
+  /** Defaults to 'contains'. */
+  filterMatchMode?: 'contains' | 'startsWith' | 'endsWith' | 'equals' | 'notEquals' | 'in' | 'lt' | 'lte' | 'gt' | 'gte';
+  resetFilterOnHide?: boolean;
+  emptyFilterMessage?: string;
+  // Panel
+  /** Max height of the list. Defaults to '200px'. */
+  scrollHeight?: string;
+  emptyMessage?: string;
+  // Loading and large lists
+  loading?: boolean;
+  virtualScroll?: boolean;
+  virtualScrollItemSize?: number;
+  /** With virtualScroll, onLazyLoad asks for each visible range of options. */
+  lazy?: boolean;
+  // Appearance
+  size?: 'small' | 'large';
+  variant?: 'filled' | 'outlined';
+  autofocus?: boolean;
+  // Events
+  onChange?: SelectEvent<SelectChangeEvent>;
+  onFilter?: SelectEvent<SelectFilterEvent>;
+  onClear?: SelectEvent<Event>;
+  onLazyLoad?: SelectEvent<SelectLazyLoadEvent>;
 }
 
 export interface FormlyPrimengSelectConfig extends FieldTypeConfig<FormlyPrimengSelectProps> {
@@ -40,20 +82,45 @@ export interface FormlyPrimengSelectConfig extends FieldTypeConfig<FormlyPrimeng
       [required]="props.required ?? false"
       [invalid]="props.invalid ?? false"
       [disabled]="props.disabled ?? false"
+      [readonly]="props.readonly ?? false"
       [name]="props.name"
       [fluid]="props.fluid"
+      [size]="props.size"
+      [variant]="props.variant"
 
-      [appendTo]="props.appendTo"
       [placeholder]="props.placeholder"
       [options]="(props.options | formlyAsync: field | async) ?? []"
-      [showClear]="!props.required"
-      [filter]="props.filter"
-      [filterBy]="props.filterBy"
       [optionLabel]="props.optionLabel"
       [optionValue]="props.optionValue"
       [optionDisabled]="props.optionDisabled"
-      [optionGroupLabel]="props.optionGroupLabel"
-      [optionGroupChildren]="props.optionGroupChildren ?? 'label'"
+      [group]="props.group ?? false"
+      [optionGroupLabel]="props.optionGroupLabel ?? 'label'"
+      [optionGroupChildren]="props.optionGroupChildren ?? 'items'"
+      [dataKey]="props.dataKey"
+
+      [editable]="props.editable ?? false"
+      [checkmark]="props.checkmark ?? false"
+      [showClear]="props.showClear ?? !props.required"
+
+      [filter]="props.filter ?? false"
+      [filterBy]="props.filterBy"
+      [filterPlaceholder]="props.filterPlaceholder"
+      [filterMatchMode]="props.filterMatchMode ?? 'contains'"
+      [resetFilterOnHide]="props.resetFilterOnHide ?? false"
+      [emptyFilterMessage]="props.emptyFilterMessage ?? ''"
+
+      [appendTo]="props.appendTo"
+      [scrollHeight]="props.scrollHeight ?? '200px'"
+      [emptyMessage]="props.emptyMessage ?? ''"
+      [loading]="props.loading ?? false"
+      [virtualScroll]="props.virtualScroll ?? false"
+      [virtualScrollItemSize]="props.virtualScrollItemSize"
+      [lazy]="props.lazy ?? false"
+
+      [tabindex]="props.tabindex ?? 0"
+      [autofocus]="props.autofocus ?? false"
+      [ariaLabel]="props.ariaLabel"
+      [ariaLabelledBy]="props.ariaLabelledBy"
 
       [formControl]="formControl"
       [formlyAttributes]="field"
